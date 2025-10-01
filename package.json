@@ -1,0 +1,18 @@
+{
+  "name": "pfolio",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev -w apps/web\" \"npm run dev -w apps/server\"",
+    "build": "npm run build -w apps/web && npm run build -w apps/server",
+    "start": "npm run start -w apps/server",
+    "postinstall": "echo Workspaces installed"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
+
